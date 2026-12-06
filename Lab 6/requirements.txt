@@ -1,0 +1,18 @@
+# requirements.txt -- Titanic FastAPI service (Lab 6)
+# Tested on Python 3.12.3 with the versions below (2026-12-06).
+# scikit-learn is pinned EXACTLY: the .pkl artefacts were pickled under
+# scikit-learn 1.6.1, and loading them under a different minor version
+# raises a version-mismatch warning (and can break across major versions).
+# Do NOT upgrade it without re-training / re-exporting the artefacts.
+
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+scikit-learn==1.6.1
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+pydantic==2.14.4
+
+# Test / notebook tooling (not needed to run the server itself)
+httpx==0.29.0
+pytest==9.2.0
