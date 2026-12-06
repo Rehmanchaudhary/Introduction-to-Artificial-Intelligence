@@ -1,0 +1,40 @@
+# Lab 9 — Sequence-to-Sequence Translation with LSTM + Bahdanau Attention
+
+## What this lab is
+
+`Lab_09_Seq2Seq_Attention.ipynb` builds a **Seq2Seq LSTM encoder–decoder with Bahdanau (additive) attention** in TensorFlow/Keras and uses it to translate short English sentences into French. Same model shape as the reference implementation (LSTM encoder + LSTM decoder + custom Bahdanau attention layer, evaluated with BLEU), written from scratch here.
+
+```
+English words ──► Embedding ──► LSTM encoder ──► encoder outputs + final state
+                                                        │  ▲ attention
+French words ──► Embedding ──► LSTM decoder ──► attention context ──► Dense → next French word
+```
+
+## Data
+
+A small hand-built set of **120 English–French sentence pairs** (greetings, food, family, travel, weather; French written without accents to keep tokenisation simple), split **110 train / 10 test** (`random_state=42`). Deliberately tiny so the whole lab trains in about a minute on CPU — the point is the mechanism (encoder, attention, greedy decoding, BLEU), not a production translator.
+
+## Results (executed 2026-12-06, CPU, TensorFlow 2.19.0)
+
+- Model: embedding 64, LSTM 128 (encoder + decoder), Bahdanau attention, teacher forcing, 120 epochs, batch 16
+- Training: **17.4 s**, final loss 0.0642, token accuracy 0.9961
+- **Test set (10 unseen sentences): exact-match 0/10, mean sentence BLEU-4 0.457** (mean n-gram precisions P1 0.537, P2 0.437, P3 0.458, P4 0.483, add-one smoothed)
+- **Training examples (seen in training): 6/6 exact** — the decoder works; the test errors are a generalisation limit, not a broken decoder
+- **Ablation (same model without attention): mean sentence BLEU-4 0.514, exact 1/10** — attention is *slightly worse* on this tiny test set (difference −0.057). That is the honest small-data finding, matching the reference implementation's note that removing attention was competitive on small data; it is not a general claim about attention.
+- Attention heatmap included for one test sentence (generated French words × input English words).
+
+## Honest limits
+
+120 hand-written pairs is a toy dataset. The model memorises training phrases and cannot translate new vocabulary; test sentences are new word combinations, so several translations get words wrong (e.g. "the dog is small" → "le chien est grand"). A real translator needs thousands of sentences. BLEU on 10 sentences is noisy — one wrong word moves the score a lot — which is why the exact-match count is reported next to it. The reference implementation's BLEU-4 of 0.0202 on Amazon reviews shows the same lesson at larger scale.
+
+## How to run
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace Lab_09_Seq2Seq_Attention.ipynb
+```
+
+Requires `tensorflow`, `numpy`, `matplotlib`. No download, no API key. Runs on CPU in ~1 minute.
+
+## Reference note
+
+Model shape only (Seq2Seq LSTM + Bahdanau attention + BLEU + no-attention ablation) follows the Arham Lab 9 reference. All code, data and text here were written from scratch; nothing was copied.
