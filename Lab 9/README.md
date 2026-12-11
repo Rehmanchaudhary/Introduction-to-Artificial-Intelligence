@@ -23,6 +23,12 @@ A small hand-built set of **120 English–French sentence pairs** (greetings, fo
 - **Ablation (same model without attention): mean sentence BLEU-4 0.514, exact 1/10** — attention is *slightly worse* on this tiny test set (difference −0.057). That is the honest small-data finding, matching the reference implementation's note that removing attention was competitive on small data; it is not a general claim about attention.
 - Attention heatmap included for one test sentence (generated French words × input English words).
 
+## Epochs — what they are and where they are
+
+An **epoch** is one full pass through all the training data. This lab trains for **120 epochs**: the model goes through the 110 training sentence pairs 120 times. In the notebook this is set in Section 4 as `EMB_DIM, UNITS, EPOCHS = 64, 128, 120` and used in Section 5 in `train_model.fit(..., batch_size=16, epochs=EPOCHS, verbose=0)` (the no-attention ablation in Section 8 uses the same 120 epochs for a fair comparison). With batch size 16 there are 7 weight updates per epoch, so 840 updates in total.
+
+Why 120: the dataset is tiny, so many repetitions are needed to learn the word mappings; as epochs increase the training loss falls (final loss 0.0642, token accuracy 0.9961, 17.4 s on CPU) and the notebook's loss-vs-epoch plot (Section 5) shows the curve flattening out. Far more epochs would mainly increase memorisation of the training sentences (overfitting) rather than improve translation of unseen sentences.
+
 ## Honest limits
 
 120 hand-written pairs is a toy dataset. The model memorises training phrases and cannot translate new vocabulary; test sentences are new word combinations, so several translations get words wrong (e.g. "the dog is small" → "le chien est grand"). A real translator needs thousands of sentences. BLEU on 10 sentences is noisy — one wrong word moves the score a lot — which is why the exact-match count is reported next to it. The reference implementation's BLEU-4 of 0.0202 on Amazon reviews shows the same lesson at larger scale.
