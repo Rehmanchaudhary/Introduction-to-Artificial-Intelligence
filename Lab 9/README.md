@@ -33,6 +33,12 @@ Why 120: the dataset is tiny, so many repetitions are needed to learn the word m
 
 120 hand-written pairs is a toy dataset. The model memorises training phrases and cannot translate new vocabulary; test sentences are new word combinations, so several translations get words wrong (e.g. "the dog is small" → "le chien est grand"). A real translator needs thousands of sentences. BLEU on 10 sentences is noisy — one wrong word moves the score a lot — which is why the exact-match count is reported next to it. The reference implementation's BLEU-4 of 0.0202 on Amazon reviews shows the same lesson at larger scale.
 
+## Live frontend
+
+Open the live Lab 9 frontend (no install needed): https://lab9-lab10-ai-frontend-rehmanchaudhary.vercel.app/#lab9
+
+It is a browser demo using this lab's 120 example pairs and vocabulary — exact lab sentences translate exactly, unknown words are flagged — not the trained Keras model running live. Training facts (120 epochs, final loss 0.0642, BLEU-4 0.457) are shown on the page.
+
 ## How to run
 
 ```bash

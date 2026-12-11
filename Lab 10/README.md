@@ -27,7 +27,13 @@ The full CrewAI version needs `crewai` + a Gemini API key (`GOOGLE_API_KEY`) + a
 - Editor, round 2 (Writer deliberately adds an invented "fact": GPT-4 trained on exactly 10 trillion tokens for precisely $100M): **1 unsupported sentence flagged and removed**; corrected article keeps 11 sentences and no longer contains the invented claim.
 - Full CrewAI crew: **not run** — `crewai` not installed, no API keys. The notebook states this and shows exactly what it would need.
 
-## Frontend (Streamlit app)
+## Live frontend
+
+Open the live Lab 10 frontend (no install needed): https://lab9-lab10-ai-frontend-rehmanchaudhary.vercel.app/#lab10
+
+Press **Run crew** and the Researcher report, Writer article, Editor verdicts and final corrected article appear on the page. It runs the same offline pipeline in the browser, so no API key is needed.
+
+## Frontend (Streamlit app, local alternative)
 
 `app.py` in this folder is a Streamlit frontend for the same three-agent crew: enter a topic (and optionally your own facts, one per line), press **Run crew**, and the Researcher report, Writer article, and Editor verdicts + final corrected article are shown in separate sections. A demo checkbox makes the Writer sneak in the unsupported GPT-4 claim so you can watch the Editor catch it. It runs the offline pipeline, so no API key is needed; the CrewAI guard status is shown in the sidebar.
 
